@@ -1,0 +1,10 @@
+use vendor::shrike::shrike;
+
+fn main() {
+    let lexical = [41, 17, 83];
+    let semantic = [17, 83, 99];
+    let first = sh_next(lexical, semantic, 60.0, -1.0);
+    let second = sh_next(lexical, semantic, 60.0, first);
+    println!(first);
+    println!(second);
+}

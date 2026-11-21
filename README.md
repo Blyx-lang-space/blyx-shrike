@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Shrike bird logo">
+<img src="assets/logo.png" width="112" height="112" alt="A black-masked shrike turns its small hooked bill.">
 
 # Blyx Shrike
 
 Combine lexical and semantic search results by rank, then walk the merged list in a deterministic order.
 
 A keyword ranker and an embedding ranker return scores on different scales. Reciprocal rank fusion combines each document’s position in the lists. It gives a developer an inspectable baseline before tuning a score calibration or training a reranker. [Cormack, Clarke and Buettcher, Reciprocal Rank Fusion](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
+
+## Editor extension
+
+Install **RahulChaube.blyx-shrike** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-shrike-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/shrike#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-shrike-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-shrike-starter-0.1.0.zip)
 
 ## Install and run
 

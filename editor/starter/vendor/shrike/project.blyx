@@ -1,0 +1,14 @@
+use shrike;
+fn main() {
+    // Lexical retrieval favors the literal wording; semantic retrieval finds paraphrases.
+    let lexical = [104, 21, 50, 18];
+    let semantic = [21, 18, 90];
+    let mut doc = -1.0;
+    let mut rank = 1;
+    while rank <= 3 {
+        doc = sh_next(lexical, semantic, 60.0, doc);
+        if doc == -1.0 { break; }
+        print!(rank); print!(": "); println!(doc);
+        rank += 1;
+    }
+}
