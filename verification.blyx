@@ -1,0 +1,33 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use shrike;
+
+pub fn shrike_verify_install() -> i64 {
+    if !(sh_next([], [], 60.0, -1.0) == -1.0) { return 1; }
+    if !(sh_score([7, 7, 3], [], 7.0, 0.0) == 1.0) { return 2; }
+    if !(sh_score([7, 7, 3], [], 3.0, 0.0) == 1.0 / 3.0) { return 3; }
+    if !(sh_score([1], [2], 3.0, 0.0) == 0.0) { return 4; }
+    if !(sh_next([8], [2], 60.0, -1.0) == 2.0) { return 5; }
+    if !(sh_next([8], [2], 60.0, 2.0) == 8.0) { return 6; }
+    if !(sh_next([8], [2], 60.0, 8.0) == -1.0) { return 7; }
+    if !(sh_next([8], [2], 60.0, 100.0) == -1.0) { return 8; }
+    if !(sh_score([2.5], [], 1.0, 0.0) == -1.0) { return 9; }
+    if !(!sh_valid_inputs([], [], -1.0) && !sh_valid_inputs([9007199254740992.0], [], 60.0)) { return 10; }
+    if !(sh_next([3, 5], [7, 5], 60.0, -1.0) == 5.0) { return 11; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn shrike_check_name(code: i64) -> str {
+    if code == 1 { return "two empty rankings"; }
+    if code == 2 { return "one vote per ranker"; }
+    if code == 3 { return "original rank position"; }
+    if code == 4 { return "missing item"; }
+    if code == 5 { return "tie by lower ID"; }
+    if code == 6 { return "cursor through tie"; }
+    if code == 7 { return "end of results"; }
+    if code == 8 { return "unknown cursor"; }
+    if code == 9 { return "invalid ID"; }
+    if code == 10 { return "input bounds"; }
+    if code == 11 { return "consensus winner"; }
+    ""
+}
