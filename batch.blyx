@@ -1,0 +1,40 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use shrike;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn shrike_batch_header() -> str { "left\tright\toffset\tprevious" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn shrike_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_left = text_trim(args_at(fields, 0));
+    let left = batch_numbers(raw_left);
+    if len(left) == 0 && raw_left != "[]" { return [1]; }
+    let raw_right = text_trim(args_at(fields, 1));
+    let right = batch_numbers(raw_right);
+    if len(right) == 0 && raw_right != "[]" { return [2]; }
+    let raw_offset = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_offset) { return [3]; }
+    let offset = text_number(raw_offset);
+    let raw_previous = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_previous) { return [4]; }
+    let previous = text_number(raw_previous);
+    let result = sh_next(left, right, offset, previous);
+    [0, result]
+}

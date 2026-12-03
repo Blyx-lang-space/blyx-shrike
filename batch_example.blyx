@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(shrike_batch_header());
+    println!(shrike_batch_record("8\t2\t60\t-1"));
+    println!(shrike_batch_record("8\t2\t60\t2"));
+}
