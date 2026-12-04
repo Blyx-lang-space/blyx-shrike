@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = shrike_bind_columns("trace_id\tprevious\toffset\tright\tleft");
+    let result = shrike_bound_record(binding, "request-42\t-1\t60\t2\t8");
+    println!("Bound result");
+    println!(result);
+}
